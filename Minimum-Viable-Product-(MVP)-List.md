@@ -3,6 +3,7 @@
 ### 2) Users can sign up, sign in, log out, and log into a demo account on BananaTok (9/3 - 9/5/22)
 - Users can create an account and sign into it on BananaTok.
 - Signing in allows users to use particular features of BananaTok.
+- Users can sign into a demo account to preview the user-gated features.
 
 
 ### 3) Users can upload videos for other users to see (9/6 - 9/8/22)
