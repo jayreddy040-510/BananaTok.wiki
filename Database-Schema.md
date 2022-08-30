@@ -4,13 +4,15 @@
 ### 1) `users`
 | column name     | data type | details                                |
 |-----------------|:---------:|----------------------------------------|
-| `id`              |   bigint  | null: false, primary key               |
-| `username`        |   string  | null: false, unique: true, index: true |
-| `email`           |   string  | null: false, unique: true, index: true |
-| `password_digest` |   string  | null: false                            |
-| `session_token`   |   string  | null: false, unique: true, index: true |
-| `created_at`      |  datetime | null: false                            |
-| `updated_at`      |  datetime | null: false                            |
+| `id`              |   bigint  | null: false, primary key                           |
+| `username`        |   string  | null: false, unique: true, index: true             |
+| `email`           |   string  | null: false, unique: true, index: true             |
+| `likes_count`     |   bigint  | null: false, unique: true, index: true, default: 0 |
+| `follows_count`   |   bigint  | null: false, unique: true, index: true, default: 0 |
+| `password_digest` |   string  | null: false                                        |
+| `session_token`   |   string  | null: false, unique: true, index: true             |
+| `created_at`      |  datetime | null: false                                        |
+| `updated_at`      |  datetime | null: false                                        |
 * `has_many videos`
 * `has_many likes`
 * `has_many follows`
@@ -29,7 +31,12 @@
 | `updated_at`  | datetime  | null: false                           |
 * `has_many comments`
 * `has_many likes`
+* `author_id` references `users`
 
 ### 3) `follows`
-
-
+| column name | data type | details                  |
+|-------------|:---------:|--------------------------|
+| `id`          |   bigint  | null: false, primary key |
+| `follower_id` |   bigint  | null: false, foreign key |
+| `followee_id` |   bigint  | null: false, foreign key |
+* `belongs_to user`
