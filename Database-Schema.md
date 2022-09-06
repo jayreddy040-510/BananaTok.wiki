@@ -8,8 +8,8 @@
 | `username`        |   string  | null: false, unique: true, index: true             |
 | `about_me`        |   string  | null: false, default: 'About me!'                  |
 | `email`           |   string  | null: false, unique: true, index: true             |
-| `bananas_count`   |   bigint  | null: false, unique: true, index: true, default: 0 |
-| `follows_count`   |   bigint  | null: false, unique: true, index: true, default: 0 |
+| `bananas_count`   |   bigint  | null: false, default: 0 |
+| `follows_count`   |   bigint  | null: false, default: 0 |
 | `password_digest` |   string  | null: false                                        |
 | `session_token`   |   string  | null: false, unique: true, index: true             |
 | `created_at`      |  datetime | null: false                                        |
