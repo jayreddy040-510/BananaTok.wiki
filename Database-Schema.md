@@ -14,19 +14,18 @@
 | `session_token`   |   string  | null: false, unique: true, index: true             |
 | `created_at`      |  datetime | null: false                                        |
 | `updated_at`      |  datetime | null: false                                        |
-* `has_many` `videos`
+* `has_many` `posts`
 * `has_many` `bananas`
 * `has_many` `follows`
 
 
 
 
-### 2) `videos`
+### 2) `posts`
 | column name | data type | details                               |
 |-------------|:---------:|---------------------------------------|
 | `id`          |   bigint  | null: false, primary key              |
 | `caption`     |   string  | null: false                           |
-| `bananas_count` |   bigint  | null: false, default: 0               |
 | `author_id`   |   bigint  | null: false, index: true, foreign key |
 | `created_at`  |  datetime | null: false                           |
 | `updated_at`  | datetime  | null: false                           |
@@ -50,14 +49,14 @@
 | column_name        | data_type | details                                           |
 |--------------------|-----------|---------------------------------------------------|
 | id                 |   bigint  | null: false, primary key                          |
-| banana_type        |   string  | null: false, inclusion: {in: ["video", "comment"] |
+| banana_type        |   string  | null: false, inclusion: {in: ["post", "comment"] |
 | banana_giver_id    |   bigint  | null: false, index: true, foreign key             |
 | banana_receiver_id |   bigint  | null: false, index: true, foreign key             |
 | created_at         |  datetime | null: false                                       |
 | updated_at         |  datetime | null: false                                       |
 * `banana_giver_id` references `users`
 * `banana_receiver_id` references `users`
-* `belongs_to` `Video`
+* `belongs_to` `Post`
 * `belongs_to` `Comment`
 * `belongs_to` `bananable`, polymorphic: true
 
@@ -67,11 +66,11 @@
 | id                 |   bigint  | null: false, primary key                          |
 | body               |   string  | null: false, inclusion: {in: ["video", "comment"] |
 | commenter_id       |   bigint  | null: false, index: true, foreign key             |
-| video_id           |   bigint  | null: false, index: true, foreign key             |
+| post_id           |   bigint  | null: false, index: true, foreign key             |
 | created_at         |  datetime | null: false                                       |
 | updated_at         |  datetime | null: false                                       |
 * `commenter_id` references `users`
-* `video_id` references `videos`
+* `post_id` references `posts`
 * `has_many` `bananas`
 
 
